@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Verified compatibility with Foundry VTT 14.371 and D&D 5e 6.1.2.
+
 ## [14.2.1] - 2026-11-01
 
 ### Added

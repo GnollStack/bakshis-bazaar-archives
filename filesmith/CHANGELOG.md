@@ -15,6 +15,10 @@ Planned for **V14.4.1**.
 - Transfer checked gear between Tidy and standard D&D 5e sheets. When one NPC gives another the SRD Gnoll’s light Hide Armor and Shield, both arrive as equipment even if the recipient has Spells open. The shield keeps its equipment type and the hide keeps its light armor subtype. Copy keeps the originals, and Move removes the confirmed quantities. Automatic follows Traffick’s actor-sheet drag preference.
 - Dragging several world Items onto a standard PF2e actor sheet now delivers the full selection, including when Spellcasting is open or the drop targets a backpack. The original world Items stay in the sidebar.
 
+### Changed
+
+- Verified compatibility with Foundry VTT 14.371. Tested on D&D 5e 6.1.2 and Pathfinder 2e 8.7.2.
+
 ## [14.4.0] - 2026-11-21
 
 ### Added

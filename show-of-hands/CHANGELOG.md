@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Verified compatibility with Foundry VTT 14.371.
+
 ## [14.2.5] - 2026-11-02
 
 ### Changed

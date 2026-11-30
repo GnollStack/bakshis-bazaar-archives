@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Verified compatibility with Foundry VTT 14.371. Tested on D&D 5e 6.1.2 and Pathfinder 2e 8.7.2.
+
 ## [14.6.0] - 2026-11-27
 
 ### Added

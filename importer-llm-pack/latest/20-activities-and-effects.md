@@ -1,6 +1,6 @@
-# Importer LLM Pack 14.5.0: activities and effects
+# Importer LLM Pack 14.5.1: activities and effects
 
-Pack 14.5.0 (2026-11-19) for 5e Item Importer 14.5.0 and 5e Activity Importer 14.5.0, on dnd5e 6.0.6 and 6.1.1 with Foundry VTT 14.370. The MIDI-QOL layer matches MIDI-QOL 14.7.0 and DAE 14.6.10 on dnd5e 6.1.0.
+Pack 14.5.1 (2026-11-29) for 5e Item Importer 14.5.1 and 5e Activity Importer 14.5.1, on dnd5e 6.0.6 and 6.1.2 with Foundry VTT 14.371. The MIDI-QOL layer matches MIDI-QOL 14.7.0 and DAE 14.6.10 on dnd5e 6.1.0.
 
 This file covers the blocks of 5e Activity Importer, the premium module: activities (the `ACTIVITY_*` root keys, what an Item does when it is used) and Active Effects (the `EFFECT` block, a lasting change or condition). The same blocks go inside a full Item's `Activities` and `effects` lists, or stand alone, separated by `---`, when they are added to an Item that already exists. Every block here is complete without MIDI-QOL; 30-midi-qol-and-dae.md adds the MIDI-QOL layer. 00-start-here.md says which block to choose and how blocks fit into an Item.
 
@@ -1772,7 +1772,7 @@ ACTIVITY_TRANSFORM:
 
 ### ACTIVITY_TRANSFORM: rules
 
-Direct-link transformation requires a real Actor UUID. The transformation preset and Customize toggle are separate; CUSTOM OPTIONS values remain stored while Customize is false. Use CUSTOM OPTIONS:null only to preserve an actual null settings object. CR profiles remain contextual. Transform form mode uses APPLIED_EFFECTS as form profiles instead of Actor profiles. Set TRANSFORMATION_PROFILES.Mode: form; Formless controls returning to no form. Applied effects remain stored in other modes. Source class/resource restrictions must be authored separately or retained for manual handling.
+Direct-link transformation requires a real Actor UUID. The transformation preset and Customize toggle are separate; CUSTOM OPTIONS values remain stored while Customize is false. Use CUSTOM OPTIONS:null only to preserve an actual null settings object. CR profiles remain contextual. Transform form mode uses APPLIED_EFFECTS as form profiles instead of Actor profiles. An explicit empty APPLIED_EFFECTS list preserves a form with no selectable effect and produces a warning. Set TRANSFORMATION_PROFILES.Mode: form; Formless controls returning to no form. Applied effects remain stored in other modes. Source class/resource restrictions must be authored separately or retained for manual handling.
 
 ### ACTIVITY_TRANSFORM: example
 

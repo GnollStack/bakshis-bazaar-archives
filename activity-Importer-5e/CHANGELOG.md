@@ -4,6 +4,14 @@
 
 ## Unreleased
 
+## [14.5.1] - 2026-11-29
+
+### Changed
+
+- Verified compatibility with Foundry VTT 14.371 and D&D 5e 6.1.2.
+- Cast imports preserve omitted, empty and selected component overrides. Empty Transform forms can be exported and imported again.
+- The effect editor lists active DAE durations and warns when a pasted duration is unavailable. Added an attunement-dependent radiant blade recipe for Midi-QOL.
+
 ## [14.5.0] - 2026-11-19
 
 ### Added

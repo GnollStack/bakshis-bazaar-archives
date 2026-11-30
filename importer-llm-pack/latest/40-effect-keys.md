@@ -1,6 +1,6 @@
-# Importer LLM Pack 14.5.0: effect keys
+# Importer LLM Pack 14.5.1: effect keys
 
-Pack 14.5.0 (2026-11-19) for 5e Item Importer 14.5.0 and 5e Activity Importer 14.5.0, on dnd5e 6.0.6 and 6.1.1 with Foundry VTT 14.370. The MIDI-QOL layer matches MIDI-QOL 14.7.0 and DAE 14.6.10 on dnd5e 6.1.0.
+Pack 14.5.1 (2026-11-29) for 5e Item Importer 14.5.1 and 5e Activity Importer 14.5.1, on dnd5e 6.0.6 and 6.1.2 with Foundry VTT 14.371. The MIDI-QOL layer matches MIDI-QOL 14.7.0 and DAE 14.6.10 on dnd5e 6.1.0.
 
 This file lists the effect keys of dnd5e 6 for the `CHANGES` of every effect: an `EFFECT` block, an `effects` entry or an `APPLIED_EFFECTS` entry. It is the same list as in 5e Activity Importer's Effect template.
 

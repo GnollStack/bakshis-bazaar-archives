@@ -6,6 +6,8 @@
 
 ### Changed
 
+- Verified compatibility with Foundry VTT 14.371 and D&D 5e 6.1.2.
+
 - **Player Morale Visibility** now defaults to **GM Only**, so players no longer see enemy morale unless the GM turns it on. A world that already saved this setting keeps its choice.
 
 ## [14.4.1] - 2026-11-01

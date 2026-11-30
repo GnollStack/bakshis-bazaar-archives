@@ -4,6 +4,14 @@
 
 ## Unreleased
 
+## [14.5.1] - 2026-11-29
+
+### Changed
+
+- Verified compatibility with Foundry VTT 14.371 and D&D 5e 6.1.2.
+- Preview now explains container quantity and tool or container magic bonus normalization. The editor lists base weapons registered in the current world.
+- Added a complete attuned radiant blade recipe when both Activity Importer and Midi-QOL are active.
+
 ## [14.5.0] - 2026-11-19
 
 ### Added

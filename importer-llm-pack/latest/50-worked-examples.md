@@ -1,6 +1,6 @@
-# Importer LLM Pack 14.5.0: worked examples
+# Importer LLM Pack 14.5.1: worked examples
 
-Pack 14.5.0 (2026-11-19) for 5e Item Importer 14.5.0 and 5e Activity Importer 14.5.0, on dnd5e 6.0.6 and 6.1.1 with Foundry VTT 14.370. The MIDI-QOL layer matches MIDI-QOL 14.7.0 and DAE 14.6.10 on dnd5e 6.1.0.
+Pack 14.5.1 (2026-11-29) for 5e Item Importer 14.5.1 and 5e Activity Importer 14.5.1, on dnd5e 6.0.6 and 6.1.2 with Foundry VTT 14.371. The MIDI-QOL layer matches MIDI-QOL 14.7.0 and DAE 14.6.10 on dnd5e 6.1.0.
 
 Each example goes from rules text to the finished YAML. The finished YAML of every example imports as written, and it was checked with the importers' own parsers. Use the examples to check the shape of an answer, not as content to copy: names, numbers and mechanics always come from the user's source.
 
