@@ -4,6 +4,18 @@
 
 ## Unreleased
 
+## [14.2.6] - 2026-11-29
+
+### Added
+
+- A small count above the targeting box shows your selection as you drag. It defaults to the top-right corner. Each player can choose Top Left in Advanced Settings. Shift-drag shows the total and how many targets are new.
+- Press Escape during a targeting drag to restore your starting targets.
+
+### Fixed
+
+- Click to Target mode now lets a held middle-button tool such as Gnoll's Token Facing take over after the pointer moves.
+- Closing Cursor Settings with unsaved edits now offers Keep Editing or Discard & Close.
+
 ### Changed
 
 - Verified compatibility with Foundry VTT 14.371.
