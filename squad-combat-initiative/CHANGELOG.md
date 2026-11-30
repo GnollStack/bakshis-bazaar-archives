@@ -4,6 +4,14 @@
 
 ## Unreleased
 
+## [14.4.2] - 2026-11-29
+
+### Fixed
+
+- With Veiled Names enabled, older actor-named squads now respect player concealment in the tracker and Carousel, including numbered duplicates. A GM can override the displayed name with a public squad alias.
+- Carousel squad cards keep keyboard focus on their controls during layout updates. Unchanged cards reuse their existing buttons and portraits.
+- Auto Group now counts combatants left out by the single-member filter in its skipped total.
+
 ### Changed
 
 - Verified compatibility with Foundry VTT 14.371 and D&D 5e 6.1.2.
