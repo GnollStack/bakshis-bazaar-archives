@@ -4,9 +4,47 @@
 
 ## Unreleased
 
+## [14.7.0] - 2026-12-05
+
+### Added
+
+- **Quick Setup**, the first entry in the module settings, for GMs. Pick how sight works at your table from four presets: Visuals Only, Classic, Realistic and Full Immersion. Each one lists every change and asks before saving, and Undo puts back what you had. Presets that need Vision Authority can't be picked where it can't run, such as with Vision 5e or in Pathfinder 2e, and the card says why.
+- One settings window that groups every setting by what it does: Start Here, Sight Rules, Vision Profiles, My View, Light, Eyeshine, Fog of War, Module Integrations and Advanced. Each item says whether it changes the whole table or only your screen. Settings that can't do anything yet are locked with a line saying what turns them on, and token and light sheets say what they use right now and why. Players see Start Here, My View and Advanced.
+- **Detection versus recognition**, on with Vision Authority. Sensitive eyes pay for their reach in sharpness: a creature is recognized only where it would be at half the viewer's Light Amplification. Past that, it's a glimpse: a blurred, gray, faint shape with no name, bars or status icons. Midi-QOL counts a glimpse as sensed, not seen.
+- **Silhouettes against light**, a Vision Authority rule (off by default). A creature standing in the dark is sensed as a dark shape when something lit is behind it, such as a campfire, a cave mouth or a daylit field, with a rim in the light's color on the side facing it.
+- **Dark adaptation**, a rule (off by default). A profile's Light Amplification is the fully dark-adapted eye. Bright light, a token's own torch included, drops it to 1× at once, and in the dark it comes back over game time: 95% after 20 game minutes by default, and only half in dim light. **Faint light needs dark-adapted eyes** (off by default) lets moonlight and starlight glimpses follow that adaptation too.
+- A **Realistic** fade shape for lights. Light falls off the way real light does, out to **Fades Out At**: the rules distance, 1.5 times it, or a custom distance up to 4 times the dim radius. Past the dim radius is faint light: darkness for the rules, a glimpse for sensitive eyes. Bright light never moves, and the GM sees a dashed ring at the dim radius.
+- **Obscurement**, a new Region behavior for fog, smoke and rain. Give a Region a visibility distance (D&D 5e lightly or heavily obscured, fog, thick fog, or your own) and a fog color. Creatures farther away than that through the fog can't be seen, and a token carrying a light in fog sees half as far.
+- **Eyes Before the Body** (off by default). A creature you can't make out can show only its glinting eyes when your light catches them, out to twice the light's radius. Never for GM-hidden, invisible or hiding creatures.
+- **Eyeshine Blinking** (off by default), with a Blinks switch for each art. While eyes are still adjusting to the dark, the glow's halo is smaller, and the Eyeshine Editor suggests a color from the vision profile of a token using the art.
+- **Stealthy integration**. With Stealthy 14 in D&D 5e, IVFX decides Stealthy's sight checks with the light where the hiding creature stands and each viewer's senses. Stealthy keeps its rolls, banked values, effects and settings. Find it under Module Integrations.
+- **Copy Vision Report**. One button copies everything that affects how a token sees, as plain text you can paste when asking for help. It's under Troubleshooting in a token's Vision tab, and under Advanced in the settings window.
+- A **Foundry Basic Vision** profile preset, for tokens that should see in the dark out to their vision range the way Foundry does.
+- **Tint Shows Through Darkvision**, a profile option (off by default) that turns the profile's Color Tint into the token's darkvision color.
+- An interface for other modules: they can read the light at a point and what a viewer perceives, hide or reveal creatures by sense, and hear when perception may have changed. The module's perception API reference describes it.
+
 ### Changed
 
+- Ground lit only by the moon, stars or a Region's sky light is now drawn, not just the creatures standing on it.
+- With Global Illumination on, a scene's sky brightens through twilight instead of dropping straight to night, so creatures no longer vanish the moment Global Illumination switches off.
+- Light Amplification now goes up to 6×.
+- A token's Basic Vision range no longer sees in the dark, with Vision Authority on or off: Basic Vision is ordinary eyes that need light. For Foundry's way, give those tokens a profile made from the Foundry Basic Vision preset.
+- Three Sight Rules, **Only vision profiles grant darkvision**, **IVFX sets vision range** and **Gradual fade**, are now On or Off instead of Auto. The first time a GM loads the world after updating, each rule is saved as Auto had it, so nothing plays differently.
+- Eyeshine now lights up from the viewer's own light, or one beside them, by default. Worlds that saved a mode keep it.
+- For Stealthy and Perceptive, **Amplification that sees dim light as bright** is now off by default. Worlds that saved a value keep it.
+- Renamed, with saved values kept: Vision Rules is now **Sight Rules**, Perceptive Integration moved under **Module Integrations**, the client default look is **My Default Look**, Dark Adaptation Time is **Screen Recovery Time**, and Sight Edge is **Darkvision Edge**.
+- My Default Look no longer has a Darkvision setting, because a look never changed what a token can see. Darkvision stays in Profile Studio and in a token's Custom values.
+- A token switched to Custom starts from the world's values, not from your own look.
+- Darkvision's blur and color loss apply only to what darkvision alone shows. Lit ground past darkvision range looks the way it does to eyes without darkvision.
+- Every setting and button stays reachable in small windows.
 - Verified compatibility with Foundry VTT 14.371. Tested on D&D 5e 6.1.2 and Pathfinder 2e 8.7.2.
+
+### Fixed
+
+- A token's Custom values now preview when its Token Config was opened without the token selected.
+- When a GM turned off a Sight Rule that had taken a token's darkvision away, the darkvision came back in color until the token was selected again. It's gray again at once.
+- A cave mouth drawn across several Region edges is now one opening with full daylight reach, short edges no longer leave dark notches, and a thin wall in the middle of an opening no longer removes its daylight.
+- Escape closes Profile Studio and the Eyeshine Editor again after you click one of their header buttons.
 
 ## [14.6.0] - 2026-11-27
 
