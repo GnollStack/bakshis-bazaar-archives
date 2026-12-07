@@ -4,7 +4,21 @@
 
 ## Unreleased
 
-Planned for **V14.4.1**.
+## [14.4.2] - 2026-12-06
+
+### Changed
+
+- **Paste Here** and **Paste to Root** show how many entries you copied or cut when the clipboard holds more than one. A selected folder counts once and includes its contents.
+- Verified compatibility with Foundry VTT 14.371.
+
+### Fixed
+
+- Changing a directory selection closes its old menu. Right-click one selected playlist for its usual actions, or several for counted actions such as **Delete ×2**. A sound's controls and menu continue to act on that sound.
+- Drag one selected document onto a sibling to sort it. In the D&D 5e Items directory, holding the system’s Copy modifier while dragging several selected Items copies each one and keeps the originals.
+- Pasting a cut group twice while the first move is underway moves it once. A failed move leaves the cut available to retry. Finishing an earlier move preserves anything you have since put on the clipboard.
+- On an actor sheet, unchecking gear closes the group menu. Switching the sheet to another actor also prevents an old menu from duplicating the first actor’s items.
+
+## [14.4.1] - 2026-11-21
 
 ### Added
 
@@ -14,10 +28,6 @@ Planned for **V14.4.1**.
 
 - Transfer checked gear between Tidy and standard D&D 5e sheets. When one NPC gives another the SRD Gnoll’s light Hide Armor and Shield, both arrive as equipment even if the recipient has Spells open. The shield keeps its equipment type and the hide keeps its light armor subtype. Copy keeps the originals, and Move removes the confirmed quantities. Automatic follows Traffick’s actor-sheet drag preference.
 - Dragging several world Items onto a standard PF2e actor sheet now delivers the full selection, including when Spellcasting is open or the drop targets a backpack. The original world Items stay in the sidebar.
-
-### Changed
-
-- Verified compatibility with Foundry VTT 14.371. Tested on D&D 5e 6.1.2 and Pathfinder 2e 8.7.2.
 
 ## [14.4.0] - 2026-11-21
 
