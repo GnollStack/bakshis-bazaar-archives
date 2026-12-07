@@ -4,6 +4,15 @@
 
 ## Unreleased
 
+### Added
+
+- **Hatch blocked sight** (off by default), under Fog of War > Blocked Sight, for GMs. Ground your tokens can't see because a wall, a cliff edge, a roof or a solid is in the way gets a hatch, so it looks different from ground that is only dark. It covers unexplored and explored fog of war, and every screen draws it from its own tokens' sight. By default it only appears behind walls and edges a token can see right now, so the shape of a dark room never shows. **What counts as blocked** can make it exact for GMs, or for everyone. Three styles: dim stone with lines, faint diagonal lines and cross-hatch. Dark ground, magical darkness, fog and anything outside a token's sight angle stay plain black.
+
+### Fixed
+
+- With a height module such as From on High, shared fog of war no longer remembers ground hidden below a raised edge, such as the ground under a cliff seen from its top. Silhouettes against light are also found past that hidden ground.
+- Truesight through magical darkness keeps working alongside modules that change line of sight but keep Foundry's own wall rules, such as From on High.
+
 ## [14.7.0] - 2026-12-05
 
 ### Added
