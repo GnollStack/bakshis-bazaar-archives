@@ -16,6 +16,8 @@
 
 ### Fixed
 
+- Quick Setup now checks that Undo still matches the changes you confirmed, even if another GM reapplied the same preset. It ignores incomplete or damaged Undo records.
+- With Limits active, All Settings and Undo now stop before saving a change that would turn on Vision Authority. You can still turn it off.
 - With a height module such as From on High, shared fog of war no longer remembers ground hidden below a raised edge, such as the ground under a cliff seen from its top. Silhouettes against light are also found past that hidden ground.
 - Truesight through magical darkness keeps working alongside modules that change line of sight but keep Foundry's own wall rules, such as From on High.
 
