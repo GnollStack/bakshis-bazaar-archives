@@ -4,7 +4,7 @@
 
 ## Unreleased
 
-## [14.7.1] - 2026-12-11
+## [14.8.0] - 2026-12-12
 
 ### Compatibility
 
@@ -12,7 +12,10 @@
 
 ### Added
 
-- **Hatch blocked sight** (off by default), under Fog of War > Blocked Sight, for GMs. Ground your tokens can't see because a wall, a cliff edge, a roof or a solid is in the way gets a hatch, so it looks different from ground that is only dark. It covers unexplored and explored fog of war, and every screen draws it from its own tokens' sight. By default it only appears behind walls and edges a token can see right now, so the shape of a dark room never shows. **What counts as blocked** can make it exact for GMs, or for everyone. Three styles: dim stone with lines, faint diagonal lines and cross-hatch. Dark ground, magical darkness, fog and anything outside a token's sight angle stay plain black.
+- **Hatch blocked sight** marks ground hidden by walls, cliffs and roofs. By default, a token must see the obstacle before the pattern appears. GMs can choose exact boundaries for themselves or everyone. Giving players the exact view can reveal an unlit room’s layout.
+- **Texture Library** lets GMs choose separate patterns for blocked sight and darkness, add their own PNG, WebP or JPEG tiles, and adjust scale, opacity, tint and rotation. Set a world default or choose a different look for a scene. Hatching starts off and darkness starts plain.
+- **Darkness only** blends the hatch into unlit ground while keeping lit walls and narrow shadows distinct. Choose **None** or **All edges** to change where it fades.
+- **Explored Areas** shows the pattern at 35% strength on remembered ground by default. Adjust the strength, remove the pattern or keep it at full strength.
 
 ### Fixed
 
