@@ -4,9 +4,20 @@
 
 ## Unreleased
 
+## [14.2.0] - 2026-12-16
+
 ### Changed
 
+- Requires D&D 5e 6.0.6 or later. D&D 5e 5.3.3 is no longer supported.
 - Verified compatibility with Foundry VTT 14.371 and D&D 5e 6.1.2.
+- The converter's fields, the custom currency fields on sheets, and the convert button are now named for screen readers.
+
+### Fixed
+
+- The converter no longer applies an old result after you change the amount, a currency, or the market. Press **Convert** again to see the new result.
+- Clicking **Apply** twice in a row can no longer convert the same coins twice.
+- Typing something that is not a whole number into a custom currency field on a sheet now restores the previous amount instead of setting it to zero.
+- Amounts too large to store exactly are refused instead of being saved as a rounded number.
 
 ## [14.1.8] - 2026-11-01
 

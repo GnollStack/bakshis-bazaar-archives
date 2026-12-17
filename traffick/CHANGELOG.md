@@ -4,9 +4,25 @@
 
 ## Unreleased
 
+## [14.3.0] - 2026-12-16
+
+### Added
+
+- **Buy again** on completed receipts. With a trade open between the same merchant and character, a customer can request wares they bought before, choose quantities against the current stock and prices, and send the requests to the GM. (**Buy again from receipts**, a world setting, on by default.)
+- With FileSmith 14.4.2 or later, drag checked gear from an actor or bag sheet into that character's offer in an open trade. The items stay on the sheet until the trade completes. (**Offer selected FileSmith gear**, a world setting, on by default.)
+- When quantity prompts apply to all drags, a batch of FileSmith gear asks for every amount in one review. Single-item drags keep their quantity picker. (**Review bulk quantities together**, a world setting, on by default.)
+
 ### Changed
 
 - Verified compatibility with Foundry VTT 14.371 and D&D 5e 6.1.2.
+
+### Fixed
+
+- A stack moved between inventories leaves its source only after it has arrived. If the move cannot finish, the receiving inventory is restored and you are told what to check.
+- Two quick drags of the same stack can no longer both move it.
+- Moves between actor sheets follow Traffick's move and quantity settings again on D&D 5e 6.1.
+- Items inside a sealed container can no longer be dropped into an offer on their own.
+- Pressing Tab on a section heading in Configure Traffick no longer jumps the canvas to another token.
 
 ## [14.2.1] - 2026-11-01
 
