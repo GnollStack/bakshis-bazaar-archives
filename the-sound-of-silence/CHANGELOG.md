@@ -4,9 +4,38 @@
 
 ## Unreleased
 
+## [14.16.1] - 2026-12-18
+
+### Added
+
+- New tracks can start at a volume chosen for each playlist (New Tracks Start At) or at 100% for the whole world (Add New Tracks at Full Volume).
+- Independent marks tracks that ignore Playlist Volume.
+- `api.volume` (`getTrack`, `setTrack`, `getPlaylist`, `setPlaylist`, `describe`) and `api.duck` (`hold`, `release`, `state`) for macros and other modules, with the hooks `the-sound-of-silence.volumeChanged` and `the-sound-of-silence.duckChanged`.
+
 ### Changed
 
 - Verified compatibility with Foundry VTT 14.371.
+- Currently Playing shows one volume slider per playlist by default for GMs. Players can expand Track Volume as needed. Choose Always Visible (Classic) under Track Volume Display to keep both sliders side by side where available.
+- Players see shared music once in Currently Playing. Playlists they own stay in the directory.
+- The info icons explain who hears a change. Scroll over Track or Playlist Volume in 5-point steps, drag for finer control or type a percentage. Owners can reset tracks to the starting level for new tracks.
+- Playlist Volume now scales the mix without rewriting the saved levels of individual tracks. This replaces Volume Normalization. Normalized playlists convert automatically when idle. The playlist slider keeps its position and tracks that followed normalization move to 100%. Tracks raised manually above the old level can sound quieter because track volume is capped at 100%. Back up your world before updating. If you later disable the module, lower the saved track levels first because Foundry will no longer apply the playlist reduction.
+- A volume change made by the GM now ramps on players' clients instead of jumping.
+- Playlist Volume takes effect immediately, including during a fade or crossfade.
+- Override Playlist Volume in a sound's settings is now Ignore Playlist Volume.
+- Stop now fades out with the Fade-Out Curve Type setting, like every other fade-out. With the default Logarithmic curve the music drops away sooner than before; choose Linear for the old, even fade.
+- `updatePlaylistConfig()` still accepts `normalizedVolume` and `volumeNormalizationEnabled`; the first now sets Playlist Volume and the second is ignored.
+
+### Fixed
+
+- A manual skip after a GM handoff could stop the incoming track while it loaded. Recovery now ignores the previous GM's transition for that pair.
+- The popped-out playlist timer and progress bar stay in sync with the sidebar. Light theme playback labels are easier to read.
+- Volume sliders on Soundscape cards are full width.
+- Stopping a playlist in the middle of a crossfade fades out the same way for the GM and the players. Players used to lose the music up to 3 seconds earlier.
+- Pausing a track, and closing a sound's settings while a loop preview plays, no longer cut the sound with a click.
+
+### Removed
+
+- The Personal Audio Mix and its Use Personal Audio Mix setting. Players set their own volume with Foundry's Music, Environment and Interface sliders; a listener's Track Volume adjustment is temporary. Owners save track changes for everyone.
 
 ## [14.16.0] - 2026-11-08
 
