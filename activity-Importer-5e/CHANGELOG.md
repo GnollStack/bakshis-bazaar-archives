@@ -4,6 +4,20 @@
 
 ## Unreleased
 
+## [14.5.2] - 2026-12-23
+
+### Changed
+
+- Checked with MIDI-QOL 14.7.5 and DAE 14.6.14 on D&D 5e 6.1.2. The templates explain what changed: area rules that act at the start or end of a turn, which activities an attack picks on its own, and optional bonuses that give Advantage or Disadvantage.
+- The MIDI-QOL effect key list is complete. It gains spell schools, damage groups, Blood Sense, flanking and the "all" form of each save, check, skill and tool, and loses keys MIDI-QOL doesn't use.
+- Keyboard focus returns to the field you were on after you choose a target Item or close the search window.
+
+### Fixed
+
+- A linked spell, creature or target Item must be one the importing user can see. A pasted UUID from a hidden compendium or document is refused.
+- Clicking a button right after editing the YAML no longer loses the click.
+- Pressing Tab on a section heading in the import window no longer selects a token on the canvas.
+
 ## [14.5.1] - 2026-11-29
 
 ### Changed

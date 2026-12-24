@@ -1,18 +1,18 @@
-# Importer LLM Pack 14.5.1: the MIDI-QOL and DAE layer
+# Importer LLM Pack 14.5.2: the MIDI-QOL and DAE layer
 
-Pack 14.5.1 (2026-11-29) for 5e Item Importer 14.5.1 and 5e Activity Importer 14.5.1, on dnd5e 6.0.6 and 6.1.2 with Foundry VTT 14.371. The MIDI-QOL layer matches MIDI-QOL 14.7.0 and DAE 14.6.10 on dnd5e 6.1.0.
+Pack 14.5.2 (2026-12-23) for 5e Item Importer 14.5.2 and 5e Activity Importer 14.5.2, on dnd5e 6.0.6 and 6.1.2 with Foundry VTT 14.371. The MIDI-QOL layer matches MIDI-QOL 14.7.5 and DAE 14.6.14 on dnd5e 6.1.2.
 
 This file is an add-on layer for worlds where MIDI-QOL is active (and DAE, for effect settings). It adds an `AUTOMATION` section to blocks that are already complete. Write the Item and its activities and effects from 10-items.md and 20-activities-and-effects.md first, check that they work without MIDI-QOL, and only then add the settings here.
 
 ## MIDI-QOL layer: when to add it
 
 - Add `AUTOMATION` only when the user says MIDI-QOL is active in their world. MIDI-QOL gives the fullest automation, but every Item in this pack works without it. Without the user's word, leave `AUTOMATION` out.
-- MIDI-QOL 14.7.0 runs on dnd5e 6.1.0. A world still on dnd5e 6.0 runs MIDI-QOL 14.6, which stores the same settings, so the same `AUTOMATION` works there. Anything marked "dnd5e 6.1 or later" still needs dnd5e 6.1.
+- MIDI-QOL 14.7.5 runs on dnd5e 6.1.2. A world still on dnd5e 6.0 runs MIDI-QOL 14.6, which stores the same settings, so the same `AUTOMATION` works there. Anything marked "dnd5e 6.1 or later" still needs dnd5e 6.1.
 - Without MIDI-QOL, the import windows import an activity without its MIDI-QOL settings and list what they left out ("MIDI-QOL is not active in this world, so 2 MIDI-QOL settings will be left out: ..."). Flags under `AUTOMATION` are stored either way. If the user wants YAML for that world, answer with the same YAML without its `AUTOMATION` sections.
 - `AUTOMATION` is the only form to write. Older YAML can hold sections named `MIDI ...` or `DAE ...`; the importer still reads them, but never write them, and never write them next to `AUTOMATION` in one block.
 - Change only what the MIDI-QOL settings need. The Base sections stay as they were.
 
-The `AUTOMATION` section holds the MIDI-QOL settings of this activity. They are stored only where MIDI-QOL is active (MIDI-QOL 14.7.0 runs on D&D5e 6.1, MIDI-QOL 14.6 on D&D5e 6.0); elsewhere the import windows import the block without them and list what they left out. Without the `AUTOMATION` section the same block is a complete Base activity that needs neither module. DAE and Convenient Effects are separate optional integrations.
+The `AUTOMATION` section holds the MIDI-QOL settings of this activity. They are stored only where MIDI-QOL is active (MIDI-QOL 14.7 runs on D&D5e 6.1, MIDI-QOL 14.6 on D&D5e 6.0); elsewhere the import windows import the block without them and list what they left out. Without the `AUTOMATION` section the same block is a complete Base activity that needs neither module. DAE and Convenient Effects are separate optional integrations.
 
 ## AUTOMATION: where it goes
 
@@ -141,7 +141,7 @@ ACTIVITY_SAVE: # or any other ACTIVITY_* root key
 | Area settings | `autoTargetType`, `autoTargetAction`, `regionBehavior` and `regionLight` act only when the activity has an area in `TARGETS`. |
 | Over time | `overTimeProperties` stay stored while `isOverTimeFlag` is `false`. `macroData.command` is stored text; the importer never runs it. |
 | Effects | `chooseEffects`, `toggleEffect` and `effectConditionText` need applied effects and targets when the activity is used. `autoCEEffects` also needs Convenient Effects. An applied effect takes its DAE settings in its own `AUTOMATION.dae`, as the MIDI Effect template describes. |
-| Validation | Reviewed against MIDI-QOL 14.7.0 on D&D5e 6.1.0 and MIDI-QOL 14.6.11 on D&D5e 6.0.6 (they store the same settings), Foundry 14.370. A successful import proves storage, not gameplay: conditions, macros and linked activities are not executed. |
+| Validation | Reviewed against MIDI-QOL 14.7.5 on D&D5e 6.1.2 and MIDI-QOL 14.6.11 on D&D5e 6.0.6 (they store the same settings). A successful import proves storage, not gameplay: conditions, macros and linked activities are not executed. |
 
 ## AUTOMATION: check before you answer (every activity)
 
@@ -231,7 +231,7 @@ These settings act only when the activity has an area in `TARGETS`.
 | `regionBehavior.moveTiming` | Move at the start or at the end of the caster's turn. | `start`, `end`. |
 | `regionBehavior.templateOrigin` | The height a placed template is measured from. `default` follows the world's rule, `floor` is the floor of the level, and `base`, `top` and `eye` are the caster's feet, head and eyes. | `default`, `floor`, `base`, `top`, `eye`. |
 | `regionBehavior.rules[].trigger` | When the rule acts on a token. | `entry`, `exit`, `turnStart`, `turnEnd`. |
-| `regionBehavior.rules[].action` | What the rule does. | `useActivity`, `applyEffect`, `removeEffect`. |
+| `regionBehavior.rules[].action` | What the rule does. An effect applied on `entry` is removed again on exit without a rule for it. `applyEffect` at any other moment, and `removeEffect`, act from MIDI-QOL 14.7.1. | `useActivity`, `applyEffect`, `removeEffect`. |
 | `regionBehavior.rules[].targetId` | For `useActivity`, the identifier of an activity on the Item. For `applyEffect` and `removeEffect`, the id of an effect on the Item. The import checks that the link exists. | Text. |
 | `regionLight.enabled` | The region gives off light. Needs `regionBehavior.enabled: true`. MIDI-QOL stores these values; its region editor does not show them. | `true` or `false`. |
 | `regionLight.dim`, `regionLight.bright` | Radius of dim and of bright light. | A number, 0 or more. |
@@ -1300,7 +1300,7 @@ The rows add MIDI-QOL settings to a complete Base `EFFECT` block. Paths start at
 
 ### EFFECT with DAE: when the layer applies
 
-The `AUTOMATION` section holds the DAE settings of this effect. They are stored whether or not DAE is active and act once DAE is active (14.6.10 on D&D5e 6.1, 14.6.9 or later on D&D5e 6.0); MIDI-QOL is not needed for them. Without the `AUTOMATION` section the same block is a complete Base effect.
+The `AUTOMATION` section holds the DAE settings of this effect. They are stored whether or not DAE is active and act once DAE is active (14.6.10 or later on D&D5e 6.1, 14.6.9 or later on D&D5e 6.0); MIDI-QOL is not needed for them. Without the `AUTOMATION` section the same block is a complete Base effect.
 
 | Setting | Rule |
 | --- | --- |
@@ -1308,7 +1308,7 @@ The `AUTOMATION` section holds the DAE settings of this effect. They are stored 
 | Exact values | `AUTOMATION` stores what is written. There is no `n/a`, and a quoted `"true"` is an error. Leave a setting out to keep DAE's own default. An unknown name or a wrong type is a parse error that names the path. |
 | Native effect first | `DETAILS`, `DURATION`, `CHANGES` and the status lists configure the effect and work without DAE. Use `AUTOMATION.dae` only for what they cannot express. |
 | Activity settings | Triggered activities, other activities, dialogs and over-time settings belong to an activity's `AUTOMATION.midi-qol.fields`. They are not part of an effect. |
-| Validation | Reviewed against DAE 14.6.10 on D&D5e 6.1.0 and DAE 14.6.9 on D&D5e 6.0.6 (they store the same settings), Foundry 14.370. Parsing does not process durations, conditions, macros or combat turns. |
+| Validation | Reviewed against DAE 14.6.14 on D&D5e 6.1.2 and DAE 14.6.9 on D&D5e 6.0.6 (they store the same settings). Parsing does not process durations, conditions, macros or combat turns. |
 
 ### EFFECT with DAE: AUTOMATION settings
 
@@ -1336,7 +1336,7 @@ EFFECT:
 
 #### EFFECT with DAE values: FIELD REFERENCE (DAE AUTOMATION)
 
-> **Context:** These are DAE's settings on the effect, reviewed against DAE 14.6.10 on D&D5e 6.1.0 and DAE 14.6.9 on D&D5e 6.0.6, plus one core Foundry flag. Paths are relative to `AUTOMATION`. Every setting is optional: leave it out to keep DAE's default. Values are stored exactly as written; there is no `n/a`. The settings are stored without DAE and act only while DAE is active. An effect inside an activity's `APPLIED_EFFECTS` takes the same `AUTOMATION` section.
+> **Context:** These are DAE's settings on the effect, reviewed against DAE 14.6.14 on D&D5e 6.1.2 and DAE 14.6.9 on D&D5e 6.0.6, plus one core Foundry flag. Paths are relative to `AUTOMATION`. Every setting is optional: leave it out to keep DAE's default. Values are stored exactly as written; there is no `n/a`. The settings are stored without DAE and act only while DAE is active. An effect inside an activity's `APPLIED_EFFECTS` takes the same `AUTOMATION` section.
 
 | Field | Description | Accepted Values |
 |---|---|---|
@@ -1356,7 +1356,7 @@ EFFECT:
 
 #### EFFECT with DAE values: MIDI-QOL, DAE and macro keys for CHANGES
 
-These `Attribute Key` values need MIDI-QOL or DAE active in the world; a `macro.*` key runs a macro and is written only when the user asks for one. Prefer a dnd5e key from "Effect keys" when it does the same job, because it also works without MIDI-QOL. Every key here was checked against the flags MIDI-QOL 14.7.0 and DAE 14.6.10 register in a live world (dnd5e 6.1.0, 2026-11-19), and before that against MIDI-QOL 14.6.11 and DAE 14.6.9 (dnd5e 6.0.6, 2026-11-14). Replace every `{token}` with one id from the table before writing the key.
+These `Attribute Key` values need MIDI-QOL or DAE active in the world; a `macro.*` key runs a macro and is written only when the user asks for one. Prefer a dnd5e key from "Effect keys" when it does the same job, because it also works without MIDI-QOL. Every key here was checked against the flags MIDI-QOL 14.7.5 and DAE 14.6.14 register in a live world (dnd5e 6.1.2, 2026-12-23), and before that against MIDI-QOL 14.6.11 and DAE 14.6.9 (dnd5e 6.0.6, 2026-11-14). Replace every `{token}` with one id from the table before writing the key.
 
 #### EFFECT with DAE values: MIDI-QOL keys: token ids
 
@@ -1364,15 +1364,19 @@ These `Attribute Key` values need MIDI-QOL or DAE active in the world; a `macro.
 
 `{skillId}` = acr, ani, arc, ath, dec, his, ins, inv, itm, med, nat, per, prc, prf, rel, slt, ste, sur
 
-`{toolId}` = alchemist, art, bagpipes, brewer, calligrapher, card, carpenter, cartographer, chess, cobbler, cook, dice, disg, drum, dulcimer, flute, forg, game, glassblower, herb, horn, jeweler, leatherworker, lute, lyre, mason, music, navg, painter, panflute, pois, potter, shawm, smith, thief, tinker, vehicle, viol, weaver, woodcarver
+`{toolId}` = alchemist, bagpipes, brewer, calligrapher, card, carpenter, cartographer, chess, cobbler, cook, dice, disg, drum, dulcimer, flute, forg, glassblower, herb, horn, jeweler, leatherworker, lute, lyre, mason, navg, painter, panflute, pois, potter, shawm, smith, thief, tinker, viol, weaver, woodcarver
 
 `{attackType}` = all, heal, msak, mwak, other, rsak, rwak, save, util
 
-`{attackTypeExtended}` = {attackType} + check, skill, tool
+`{attackTypeExtended}` = all, check, msak, mwak, rsak, rwak, save, skill, tool
 
 `{rollModAttackType}` = {attackType} + feat, spell, tool, weapon
 
 `{damageType}` = acid, all, bludgeoning, cold, fire, force, lightning, midi-none, necrotic, none, piercing, poison, psychic, radiant, slashing, thunder, vitality
+
+`{drType}` = final, healing, msak, mwak, non-adamant, non-magical, non-magical-physical, non-physical, non-silver, other, rsak, rwak, save, temphp, util
+
+`{school}` = abj, con, div, enc, evo, ill, nec, trs
 
 #### EFFECT with DAE values: MIDI-QOL keys: single keys
 
@@ -1398,6 +1402,8 @@ These `Attribute Key` values need MIDI-QOL or DAE active in the world; a `macro.
 | Advantage All | `flags.midi-qol.advantage.all` |
 | Advantage (Concentration) | `flags.midi-qol.advantage.concentration` |
 | Advantage (Death Save) | `flags.midi-qol.advantage.deathSave` |
+| Blood Sense (a distance: wounded creatures that close are not hidden from the attacker) | `flags.midi-qol.bloodsense` |
+| Can Flank | `flags.midi-qol.canFlank` |
 | Careful Spells | `flags.midi-qol.carefulSpells` |
 | Damage Reroll (Keep Highest) | `flags.midi-qol.damage.reroll-kh` |
 | Damage Reroll (Keep Lowest) | `flags.midi-qol.damage.reroll-kl` |
@@ -1407,9 +1413,11 @@ These `Attribute Key` values need MIDI-QOL or DAE active in the world; a `macro.
 | Disadvantage (Death Save) | `flags.midi-qol.disadvantage.deathSave` |
 | Fail (All Abilities) | `flags.midi-qol.fail.ability.all` |
 | Fail (All Actions) | `flags.midi-qol.fail.all` |
+| Ignore Disadvantage from the Heavy Property | `flags.midi-qol.fail.disadvantage.heavy` |
 | Fail (Material Component) | `flags.midi-qol.fail.spell.material` |
 | Fail (Somatic Component) | `flags.midi-qol.fail.spell.somatic` |
 | Fail (Vocal Component) | `flags.midi-qol.fail.spell.vocal` |
+| Critical Hit Within Range (grants; a distance) | `flags.midi-qol.grants.critical.range` |
 | Critical Hit Threshold (grants) | `flags.midi-qol.grants.criticalThreshold` |
 | Ignore Nearby Foes | `flags.midi-qol.ignoreNearbyFoes` |
 | Initiative Advantage | `flags.midi-qol.initiativeAdv` |
@@ -1418,6 +1426,7 @@ These `Attribute Key` values need MIDI-QOL or DAE active in the world; a `macro.
 | No Disadvantage (Initiative) | `flags.midi-qol.initiativeNoDisadv` |
 | In Motion | `flags.midi-qol.inMotion` |
 | Never Target | `flags.midi-qol.neverTarget` |
+| No Death Save Failure from Damage | `flags.midi-qol.noDeathSaveFailureFromDamage` |
 | No Advantage (All Rolls) | `flags.midi-qol.noAdvantage.all` |
 | No Advantage (Concentration) | `flags.midi-qol.noAdvantage.concentration` |
 | No Advantage (Death Save) | `flags.midi-qol.noAdvantage.deathSave` |
@@ -1435,48 +1444,62 @@ These `Attribute Key` values need MIDI-QOL or DAE active in the world; a `macro.
 
 **MIDI-QOL:**
 - `flags.midi-qol.DR.{damageType}`  -  Damage reduction
+- `flags.midi-qol.DR.{drType}`  -  Damage reduction by attack or damage group
 - `flags.midi-qol.advantage.attack.{attackType}`
-- `flags.midi-qol.advantage.check.{ability}`
-- `flags.midi-qol.advantage.save.{ability}`
-- `flags.midi-qol.advantage.skill.{skillId|ability}`
-- `flags.midi-qol.advantage.tool.{toolId}`
+- `flags.midi-qol.advantage.attack.school.{school}`
+- `flags.midi-qol.advantage.check.{ability|all}`
+- `flags.midi-qol.advantage.save.{ability|all}`
+- `flags.midi-qol.advantage.save.school.{school}`
+- `flags.midi-qol.advantage.skill.{skillId|ability|all}`
+- `flags.midi-qol.advantage.tool.{toolId|all}`
 - `flags.midi-qol.critical.{attackType}`
 - `flags.midi-qol.disadvantage.attack.{attackType}`
-- `flags.midi-qol.disadvantage.check.{ability}`
-- `flags.midi-qol.disadvantage.save.{ability}`
-- `flags.midi-qol.disadvantage.skill.{skillId|ability}`
-- `flags.midi-qol.disadvantage.tool.{toolId}`
+- `flags.midi-qol.disadvantage.attack.school.{school}`
+- `flags.midi-qol.disadvantage.check.{ability|all}`
+- `flags.midi-qol.disadvantage.save.{ability|all}`
+- `flags.midi-qol.disadvantage.save.school.{school}`
+- `flags.midi-qol.disadvantage.skill.{skillId|ability|all}`
+- `flags.midi-qol.disadvantage.tool.{toolId|all}`
 - `flags.midi-qol.fail.critical.{attackType}`
+- `flags.midi-qol.fail.save.school.{school}`  -  Automatically fail saves against spells of that school
 - `flags.midi-qol.fumble.{attackType}`
-- `flags.midi-qol.grants.advantage.attack.{attackTypeExtended}`
-- `flags.midi-qol.grants.advantage.check.{ability}`
-- `flags.midi-qol.grants.advantage.save.{ability}`
-- `flags.midi-qol.grants.advantage.skill.{skillId|ability}`
-- `flags.midi-qol.grants.advantage.tool.{toolId}`
+- `flags.midi-qol.grants.advantage.attack.{attackType}`
+- `flags.midi-qol.grants.advantage.attack.school.{school}`
+- `flags.midi-qol.grants.advantage.check.{ability|all}`
+- `flags.midi-qol.grants.advantage.save.{ability|all}`
+- `flags.midi-qol.grants.advantage.save.school.{school}`
+- `flags.midi-qol.grants.advantage.skill.{skillId|ability|all}`
+- `flags.midi-qol.grants.advantage.tool.{toolId|all}`
 - `flags.midi-qol.grants.attack.bonus.{attackType}`
 - `flags.midi-qol.grants.attack.fail.{attackType}`
 - `flags.midi-qol.grants.attack.success.{attackType}`
 - `flags.midi-qol.grants.bonus.damage.{attackType}`
 - `flags.midi-qol.grants.critical.{attackType}`
 - `flags.midi-qol.grants.disadvantage.attack.{attackTypeExtended}`
-- `flags.midi-qol.grants.disadvantage.check.{ability}`
-- `flags.midi-qol.grants.disadvantage.save.{ability}`
-- `flags.midi-qol.grants.disadvantage.skill.{skillId|ability}`
-- `flags.midi-qol.grants.disadvantage.tool.{toolId}`
+- `flags.midi-qol.grants.disadvantage.attack.school.{school}`
+- `flags.midi-qol.grants.disadvantage.check.{ability|all}`
+- `flags.midi-qol.grants.disadvantage.save.{ability|all}`
+- `flags.midi-qol.grants.disadvantage.save.school.{school}`
+- `flags.midi-qol.grants.disadvantage.skill.{skillId|ability|all}`
+- `flags.midi-qol.grants.disadvantage.tool.{toolId|all}`
 - `flags.midi-qol.grants.fumble.{attackType}`
 - `flags.midi-qol.grants.max.damage.{attackType}`
 - `flags.midi-qol.grants.min.damage.{attackType}`
 - `flags.midi-qol.grants.noAdvantage.attack.{attackTypeExtended}`
-- `flags.midi-qol.grants.noAdvantage.check.{ability}`
-- `flags.midi-qol.grants.noAdvantage.save.{ability}`
-- `flags.midi-qol.grants.noAdvantage.skill.{skillId|ability}`
-- `flags.midi-qol.grants.noAdvantage.tool.{toolId}`
+- `flags.midi-qol.grants.noAdvantage.attack.school.{school}`
+- `flags.midi-qol.grants.noAdvantage.check.{ability|all}`
+- `flags.midi-qol.grants.noAdvantage.save.{ability|all}`
+- `flags.midi-qol.grants.noAdvantage.save.school.{school}`
+- `flags.midi-qol.grants.noAdvantage.skill.{skillId|ability|all}`
+- `flags.midi-qol.grants.noAdvantage.tool.{toolId|all}`
 - `flags.midi-qol.grants.noCritical.{attackType}`
 - `flags.midi-qol.grants.noDisadvantage.attack.{attackTypeExtended}`
-- `flags.midi-qol.grants.noDisadvantage.check.{ability}`
-- `flags.midi-qol.grants.noDisadvantage.save.{ability}`
-- `flags.midi-qol.grants.noDisadvantage.skill.{skillId|ability}`
-- `flags.midi-qol.grants.noDisadvantage.tool.{toolId}`
+- `flags.midi-qol.grants.noDisadvantage.attack.school.{school}`
+- `flags.midi-qol.grants.noDisadvantage.check.{ability|all}`
+- `flags.midi-qol.grants.noDisadvantage.save.{ability|all}`
+- `flags.midi-qol.grants.noDisadvantage.save.school.{school}`
+- `flags.midi-qol.grants.noDisadvantage.skill.{skillId|ability|all}`
+- `flags.midi-qol.grants.noDisadvantage.tool.{toolId|all}`
 - `flags.midi-qol.grants.noFumble.{attackType}`
 - `flags.midi-qol.long.{attackType}`
 - `flags.midi-qol.magicResistance.{ability|all}`
@@ -1484,40 +1507,46 @@ These `Attribute Key` values need MIDI-QOL or DAE active in the world; a `macro.
 - `flags.midi-qol.max.damage.{attackType}`
 - `flags.midi-qol.min.damage.{attackType}`
 - `flags.midi-qol.noAdvantage.attack.{attackType}`
-- `flags.midi-qol.noAdvantage.check.{ability}`
-- `flags.midi-qol.noAdvantage.save.{ability}`
-- `flags.midi-qol.noAdvantage.skill.{skillId|ability}`
-- `flags.midi-qol.noAdvantage.tool.{toolId}`
+- `flags.midi-qol.noAdvantage.attack.school.{school}`
+- `flags.midi-qol.noAdvantage.check.{ability|all}`
+- `flags.midi-qol.noAdvantage.save.{ability|all}`
+- `flags.midi-qol.noAdvantage.save.school.{school}`
+- `flags.midi-qol.noAdvantage.skill.{skillId|ability|all}`
+- `flags.midi-qol.noAdvantage.tool.{toolId|all}`
 - `flags.midi-qol.noCritical.{attackType}`
 - `flags.midi-qol.noDisadvantage.attack.{attackType}`
-- `flags.midi-qol.noDisadvantage.check.{ability}`
-- `flags.midi-qol.noDisadvantage.save.{ability}`
-- `flags.midi-qol.noDisadvantage.skill.{skillId|ability}`
-- `flags.midi-qol.noDisadvantage.tool.{toolId}`
+- `flags.midi-qol.noDisadvantage.attack.school.{school}`
+- `flags.midi-qol.noDisadvantage.check.{ability|all}`
+- `flags.midi-qol.noDisadvantage.save.{ability|all}`
+- `flags.midi-qol.noDisadvantage.save.school.{school}`
+- `flags.midi-qol.noDisadvantage.skill.{skillId|ability|all}`
+- `flags.midi-qol.noDisadvantage.tool.{toolId|all}`
 - `flags.midi-qol.noFumble.{attackType}`
 - `flags.midi-qol.range.{attackType}`
 - `flags.midi-qol.rangeOverride.attack.{attackType}`
 - `flags.midi-qol.rollModifiers.attack.{rollModAttackType}`
 - `flags.midi-qol.rollModifiers.damage.{rollModAttackType}.{damageType}`
-- `flags.midi-qol.semiSuperSaver.{ability}`
-- `flags.midi-qol.superSaver.{ability}`
+- `flags.midi-qol.semiSuperSaver.{ability|all}`
+- `flags.midi-qol.success.save.school.{school}`  -  Automatically succeed on saves against spells of that school
+- `flags.midi-qol.superSaver.{ability|all}`
 
-**Optional Bonus Keys**  -  Replace `NAME` with a unique identifier. Creates player-prompted optional bonuses.
+**Optional Bonus Keys**  -  Replace `NAME` with a unique identifier. Creates player-prompted optional bonuses. The value is a bonus such as `1d6`. From MIDI-QOL 14.7.3 an attack, check, save or skill key also takes `advantage` or `disadvantage`, and `acOnAttack` takes `disadvantage` to impose it on the attack against the creature.
 - `flags.midi-qol.optional.NAME.attack.fail.{attackType}`
 - `flags.midi-qol.optional.NAME.attack.{attackType}`
-- `flags.midi-qol.optional.NAME.check.fail.{ability}`
-- `flags.midi-qol.optional.NAME.check.{ability}`
+- `flags.midi-qol.optional.NAME.check.fail.{ability|all}`
+- `flags.midi-qol.optional.NAME.check.{ability|all}`
 - `flags.midi-qol.optional.NAME.damage.{attackType}`
-- `flags.midi-qol.optional.NAME.save.fail.{ability}`
-- `flags.midi-qol.optional.NAME.save.{ability}`
+- `flags.midi-qol.optional.NAME.save.fail.{ability|all}`
+- `flags.midi-qol.optional.NAME.save.{ability|all}`
 - `flags.midi-qol.optional.NAME.skill.fail.all`
-- `flags.midi-qol.optional.NAME.skill.{skillId}`
+- `flags.midi-qol.optional.NAME.skill.{skillId|all}`
 - `flags.midi-qol.optional.NAME.acOnAttack` (MIDI-QOL 14.6.9 renamed `optional.NAME.ac`; the old key still works with a deprecation warning)
 - `flags.midi-qol.optional.NAME.acOnHit`
 - `flags.midi-qol.optional.NAME.activation`
 - `flags.midi-qol.optional.NAME.count`
 - `flags.midi-qol.optional.NAME.countAlt`
 - `flags.midi-qol.optional.NAME.criticalDamage`
+- `flags.midi-qol.optional.NAME.displayBonusRolls`
 - `flags.midi-qol.optional.NAME.force`
 - `flags.midi-qol.optional.NAME.label`
 

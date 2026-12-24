@@ -4,6 +4,20 @@
 
 ## Unreleased
 
+## [14.5.2] - 2026-12-23
+
+### Changed
+
+- **Generate available animations** covers more Items with Automated Animations 8. Spells get an animation for their damage type, or the rune of their school when they deal none. Shields, scrolls and gear with activities have one too. Cones, lines, spheres and cubes use a template animation of the right shape.
+- An Item whose name Automated Animations already recognizes keeps that animation. Weapons still use their base weapon's animation.
+
+### Fixed
+
+- Generated animations for healing spells and potions stopped with an error in Automated Animations and never played. Items imported earlier keep their old data: import them again, or turn off **Customize** in the Item's Automated Animations menu.
+- A linked document must be one the importing user can see. A pasted UUID from a hidden compendium or document is refused.
+- Clicking a button right after editing the text no longer loses the click.
+- Pressing Tab on a section heading in the import window no longer selects a token on the canvas.
+
 ## [14.5.1] - 2026-11-29
 
 ### Changed

@@ -1,6 +1,6 @@
-# Importer LLM Pack 14.5.1: activities and effects
+# Importer LLM Pack 14.5.2: activities and effects
 
-Pack 14.5.1 (2026-11-29) for 5e Item Importer 14.5.1 and 5e Activity Importer 14.5.1, on dnd5e 6.0.6 and 6.1.2 with Foundry VTT 14.371. The MIDI-QOL layer matches MIDI-QOL 14.7.0 and DAE 14.6.10 on dnd5e 6.1.0.
+Pack 14.5.2 (2026-12-23) for 5e Item Importer 14.5.2 and 5e Activity Importer 14.5.2, on dnd5e 6.0.6 and 6.1.2 with Foundry VTT 14.371. The MIDI-QOL layer matches MIDI-QOL 14.7.5 and DAE 14.6.14 on dnd5e 6.1.2.
 
 This file covers the blocks of 5e Activity Importer, the premium module: activities (the `ACTIVITY_*` root keys, what an Item does when it is used) and Active Effects (the `EFFECT` block, a lasting change or condition). The same blocks go inside a full Item's `Activities` and `effects` lists, or stand alone, separated by `---`, when they are added to an Item that already exists. Every block here is complete without MIDI-QOL; 30-midi-qol-and-dae.md adds the MIDI-QOL layer. 00-start-here.md says which block to choose and how blocks fit into an Item.
 
