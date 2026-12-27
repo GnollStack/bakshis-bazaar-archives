@@ -14,7 +14,7 @@
 
 ### Added
 
-- Click the cursor preview to set the click point, then try the result against light and dark backgrounds.
+- Click or drag the red dot inside the enlarged cursor preview or up to 12 pixels beyond the image. Use the arrow keys for fine adjustments. The light and dark panels show where your click lands.
 - Copy artwork and sizing from another cursor state or reset a single state. Save when you're happy with the draft.
 - Export a cursor profile as JSON and load it into another world for review. Move the artwork separately and keep the same Foundry image paths.
 - Press Shift + L to find your cursor, Shift + Y to restore your previous targets or Shift + H to temporarily hide your cursor. Change the shortcuts in Controls Configuration.
