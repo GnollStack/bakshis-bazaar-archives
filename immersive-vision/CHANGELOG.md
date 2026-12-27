@@ -4,19 +4,29 @@
 
 ## Unreleased
 
-## [14.8.1] - 2026-12-27
+## [14.8.2] - 2026-12-27
 
 ### Added
 
-- **Foundry Fixes**, in All Settings → Light, correct three problems in Foundry itself. All start on and apply to everyone at the table. **Smoother token movement** skips sight checks that change nothing while a token walks. **Magical lights follow doors** redraws lights with a Priority above 0 when a door or wall changes. In scenes without magical darkness, they could stay behind an open door or shine through a closed one. **Doors redraw only nearby lights** leaves alone the lights a door or wall can’t reach. Foundry redraws every light on the map each time, so every lamp made every door slower.
+- **Doors redraw only nearby lights** is on by default under All Settings → Light → Foundry Fixes. Opening a door or editing a wall can now leave distant lights alone. This reduces pauses on maps with many lamps.
+
+### Changed
+
+- A moving magical torch stays fast when magical darkness is too far away to reach it or is switched off. Darkness in reach still gets the full lighting update.
+- Verified the lighting integration with Perceptive 6.0.14. Other Perceptive 6.x versions still run with a warning.
+
+## [14.8.1] - 2026-12-24
+
+### Added
+
+- **Foundry Fixes**, in All Settings → Light, correct two problems in Foundry itself. Both start on and apply to everyone at the table. **Smoother token movement** skips sight checks that change nothing while a token walks. **Magical lights follow doors** redraws lights with a Priority above 0 when a door or wall changes. In scenes without magical darkness, they could stay behind an open door or shine through a closed one.
 
 ### Fixed
 
 - A creature that walks out of magical darkness sees again right away. Before, it could stay blind until something else on the map changed. The same could happen to a creature you selected right after one using tremorsense.
 - The first time you select a creature with darkvision, better light vision or another special sense, the game no longer stops for a few seconds in Foundry’s desktop app and Chrome.
 - Creatures with better light vision no longer see others lit through walls past a lamp’s normal reach. Some creatures your players could see before will now be hidden.
-- Creatures you aren’t looking through no longer slow your screen as they walk. A moving magical torch is also easier on your computer, unless magical darkness is within its reach.
-- Opening a door no longer causes a longer pause for each lamp on the map.
+- Creatures you aren’t looking through no longer slow your screen as they walk. A moving magical torch is also easier on your computer in scenes without magical darkness.
 
 ## [14.8.0] - 2026-12-14
 
