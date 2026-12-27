@@ -12,6 +12,7 @@
 
 ### Changed
 
+- Moving a token on maps with many lamps takes less work. IVFX skips repeated checks on lights too far away to illuminate a creature or cast its silhouette.
 - A moving magical torch stays fast when magical darkness is too far away to reach it or is switched off. Darkness in reach still gets the full lighting update.
 - Verified the lighting integration with Perceptive 6.0.14. Other Perceptive 6.x versions still run with a warning.
 
