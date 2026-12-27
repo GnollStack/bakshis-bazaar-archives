@@ -16,6 +16,10 @@
 - A moving magical torch stays fast when magical darkness is too far away to reach it or is switched off. Darkness in reach still gets the full lighting update.
 - Verified the lighting integration with Perceptive 6.0.14. Other Perceptive 6.x versions still run with a warning.
 
+### Fixed
+
+- The Light tab now shows the full rendering choice. My View keeps controls and values in view when you narrow the window, and the selected tab stays readable when you hover over it in the light theme.
+
 ## [14.8.1] - 2026-12-24
 
 ### Added
