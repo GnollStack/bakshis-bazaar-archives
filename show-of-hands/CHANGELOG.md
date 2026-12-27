@@ -4,6 +4,28 @@
 
 ## Unreleased
 
+## [14.3.0] - 2026-12-27
+
+### Changed
+
+- Cursor Settings and Advanced Settings follow Foundry's light or dark application theme. The preview sits beside the cursor controls when space allows, and Save stays in reach on smaller windows.
+- Open Profile tools to import, export, copy or reset a profile. Load defaults changes the draft. Reset saved profile takes effect when you confirm.
+- Choose how idle cursors behave in one menu. Your previous preferences carry over. Individual visibility and diagnostics expand when you need them.
+
+### Added
+
+- Click the cursor preview to set the click point, then try the result against light and dark backgrounds.
+- Copy artwork and sizing from another cursor state or reset a single state. Save when you're happy with the draft.
+- Export a cursor profile as JSON and load it into another world for review. Move the artwork separately and keep the same Foundry image paths.
+- Press Shift + L to find your cursor, Shift + Y to restore your previous targets or Shift + H to temporarily hide your cursor. Change the shortcuts in Controls Configuration.
+- Choose the marquee color, border width and fill opacity. You can also skip defeated tokens when dragging a box.
+- Make shared GM cursors 50% larger on your own screen.
+
+### Fixed
+
+- Cursor controls have clearer labels for keyboard and screen reader users. Tabbing through expandable sections or moving the name label with the arrow keys no longer moves the map.
+- Players without file access can see why Browse is unavailable and still enter an image path. Closing the picker returns focus to Browse when needed.
+
 ## [14.2.6] - 2026-11-29
 
 ### Added
