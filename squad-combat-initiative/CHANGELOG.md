@@ -4,6 +4,32 @@
 
 ## Unreleased
 
+## [14.5.0] - 2026-12-27
+
+### Added
+
+- Choose Foundry, Banner or Classic squad cards in Card Appearance. Preview the style and adjust the border, active turn and header colors for the world.
+- Preview Auto Group, set a maximum squad size, apply a preset and skip individual formations.
+- Split and merge squads, add reinforcements, select survivors and save a squad as a preset through Manage squad.
+- Follow the current member, remaining turns and next visible unit from the tracker.
+- Review morale, check only unchecked survivors and select broken or actively fleeing members.
+
+### Changed
+
+- New squads default to unpinned. Saved pin preferences and existing squad pins are preserved.
+- Grouped settings by task and updated light and dark theme styling.
+- New squads use a muted palette by default. Existing squad and preset colors are preserved. The Original palette remains available.
+- Keep action labels together on narrow trackers and use consistent styling for new squad chat cards.
+- Reduced repeated layout work in Carousel Combat Tracker 5.1.1 during squad rolls, Roll NPCs and Roll All. Large batches of private initiative rolls also need fewer chat updates.
+
+### Fixed
+
+- Restore replaced initiative rolls on squad transfers and deletion. Wait for complete rolls before calculating a squad score.
+- Choose the Encounter captain before calculating the first Shared score.
+- Keep hidden combatants out of Carousel previews and follow ownership when concealing initiative.
+- Keep Carousel settings and expanded stacks accessible on short screens.
+- Avoid morale prompts for defeated squads and clear fallen replacement captains.
+
 ## [14.4.2] - 2026-11-29
 
 ### Fixed

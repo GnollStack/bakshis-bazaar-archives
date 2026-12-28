@@ -6,6 +6,9 @@
 
 | Shows | File |
 | --- | --- |
+| Foundry, Banner and Classic squad cards in the combat tracker | [squad-combat-initiative-card-styles.png](https://raw.githubusercontent.com/GnollStack/bakshis-bazaar-archives/main/squad-combat-initiative/images/squad-combat-initiative-card-styles.png) |
+| GM views in dark and light themes alongside a light-theme player view with concealed NPC names | [squad-combat-initiative-card-themes.png](https://raw.githubusercontent.com/GnollStack/bakshis-bazaar-archives/main/squad-combat-initiative/images/squad-combat-initiative-card-themes.png) |
+| Card Appearance settings with the color controls and live preview in dark and light themes | [squad-combat-initiative-card-appearance.png](https://raw.githubusercontent.com/GnollStack/bakshis-bazaar-archives/main/squad-combat-initiative/images/squad-combat-initiative-card-appearance.png) |
 | Squad cards in the combat tracker | [squad-combat-initiative-squad-cards.png](https://raw.githubusercontent.com/GnollStack/bakshis-bazaar-archives/main/squad-combat-initiative/images/squad-combat-initiative-squad-cards.png) |
 | Squad cards in the tracker popout | [squad-combat-initiative-tracker-popout.png](https://raw.githubusercontent.com/GnollStack/bakshis-bazaar-archives/main/squad-combat-initiative/images/squad-combat-initiative-tracker-popout.png) |
 | Squad actions and the More menu | [squad-combat-initiative-squad-actions.png](https://raw.githubusercontent.com/GnollStack/bakshis-bazaar-archives/main/squad-combat-initiative/images/squad-combat-initiative-squad-actions.png) |
@@ -15,4 +18,4 @@
 | A squad card showing one member at a time | [squad-combat-initiative-carousel-one-at-a-time.png](https://raw.githubusercontent.com/GnollStack/bakshis-bazaar-archives/main/squad-combat-initiative/images/squad-combat-initiative-carousel-one-at-a-time.png) |
 | A squad opening downward from its card | [squad-combat-initiative-carousel-stack.png](https://raw.githubusercontent.com/GnollStack/bakshis-bazaar-archives/main/squad-combat-initiative/images/squad-combat-initiative-carousel-stack.png) |
 
-Screenshots show the squad cards from 14.3.0 and the Carousel cards, Settings and Create Group dialog from 14.4.0, on Foundry VTT 14 with dnd5e 6. The Carousel screenshots use [Carousel Combat Tracker](https://foundryvtt.com/packages/combat-tracker-dock) by [TheRipper93](https://foundryvtt.com/creators/theripper93/).
+The style, theme and Card Appearance comparisons show 14.5.0 on Foundry VTT 14 with D&D 5e 6. The earlier tracker images show 14.3.0. The Carousel, general settings and Create Group images show 14.4.0. The Carousel screenshots use [Carousel Combat Tracker](https://foundryvtt.com/packages/combat-tracker-dock) by [TheRipper93](https://foundryvtt.com/creators/theripper93/).
