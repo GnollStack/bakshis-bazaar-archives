@@ -1,6 +1,6 @@
-# Importer LLM Pack 14.5.2: Items
+# Importer LLM Pack 14.5.3: Items
 
-Pack 14.5.2 (2026-12-23) for 5e Item Importer 14.5.2 and 5e Activity Importer 14.5.2, on dnd5e 6.0.6 and 6.1.2 with Foundry VTT 14.371. The MIDI-QOL layer matches MIDI-QOL 14.7.5 and DAE 14.6.14 on dnd5e 6.1.2.
+Pack 14.5.3 (2026-12-30) for 5e Item Importer 14.5.3 and 5e Activity Importer 14.5.3, on dnd5e 6.0.6 and 6.1.2 with Foundry VTT 14.371. The MIDI-QOL layer matches MIDI-QOL 14.7.5 and DAE 14.6.14 on dnd5e 6.1.2.
 
 This file covers the Item documents of 5e Item Importer, the free module. For each Item type it gives the root key, the rules wording and the fields it becomes, every field, the value lists, one core example and the checks to make before answering. A core Item works with 5e Item Importer alone. A full Item adds an `Activities` list and an `effects` list inside the root key; those need 5e Activity Importer, and 20-activities-and-effects.md describes their blocks. 00-start-here.md says which Item type to choose and how a full Item is put together.
 
@@ -1999,7 +1999,7 @@ A feature is not a physical Item: it has no quantity, price, weight, rarity, att
 
 | Common key | Description | Accepted values |
 |---|---|---|
-| `Advancement ID` | Stable 16-character ID; omit (`n/a`) to allocate one. | 16 alphanumeric characters or `n/a`. |
+| `Advancement ID` | Each ID must be unique within the feat. Omit it or use `n/a` to generate one. A duplicate blocks that feat and the error identifies both entries. | 16 alphanumeric characters or `n/a`. |
 | `Level` | Character level at which the advancement applies; `0` means any level. Not used by `CHOOSE_ITEMS` and `SCALE_VALUE`, which take levels from their entries. | Non-negative integer. |
 | `Name`, `Hint`, `Icon` | Optional display name, HTML hint and icon path. | Text, HTML, file path or `n/a`. |
 | `Class Restriction` | Limits the advancement to a primary or secondary class. | `primary`, `secondary` or `n/a`. |
@@ -2017,7 +2017,7 @@ A feature is not a physical Item: it has no quantity, price, weight, rarity, att
 
 **Spell configuration** (`SPELL`): `Ability` lists spellcasting ability identifiers; `Method` is `atwill`, `innate`, `ritual`, `pact` or `spell`; `Prepared` is `unprepared`, `prepared` or `always`; `Uses Max`/`Uses Per`/`Require Slot` give the granted spells their own uses.
 
-**Trait keys** use `<trait>:<category>[:<child>]`: traits are `saves`, `skills`, `languages`, `armor`, `weapon`, `tool`, `di`, `dr`, `dv`, `ci` and `dm`; `*` and `ALL` are wildcards. Categories use dnd5e identifiers (`weapon:sim`, `weapon:mar`, `armor:lgt`, `armor:med`, `armor:hvy`, `armor:shl`, `tool:art`); the parser warns when it sees the spelled-out names instead.
+**Trait keys** use `<trait>:<category>[:<child>]`. The supported traits are `saves`, `skills`, `languages`, `armor`, `weapon`, `tool`, `di`, `dr`, `dv`, `ci` and `dm`. Use `*` and `ALL` for wildcards. Categories use dnd5e identifiers such as `weapon:sim`, `weapon:mar`, `armor:lgt`, `armor:med`, `armor:hvy`, `armor:shl` and `tool:art`. When the world has a list of valid names, the importer warns about unrecognized names in grants and choices. It keeps the original value so you can check the spelling or use it in another world.
 
 ### FEAT: core example
 

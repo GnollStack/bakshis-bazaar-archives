@@ -1,6 +1,6 @@
-# Importer LLM Pack 14.5.2: start here
+# Importer LLM Pack 14.5.3: start here
 
-Pack 14.5.2 (2026-12-23) for 5e Item Importer 14.5.2 and 5e Activity Importer 14.5.2, on dnd5e 6.0.6 and 6.1.2 with Foundry VTT 14.371. The MIDI-QOL layer matches MIDI-QOL 14.7.5 and DAE 14.6.14 on dnd5e 6.1.2.
+Pack 14.5.3 (2026-12-30) for 5e Item Importer 14.5.3 and 5e Activity Importer 14.5.3, on dnd5e 6.0.6 and 6.1.2 with Foundry VTT 14.371. The MIDI-QOL layer matches MIDI-QOL 14.7.5 and DAE 14.6.14 on dnd5e 6.1.2.
 
 ## Start here: what you are doing
 
@@ -345,7 +345,7 @@ Write `DESCRIPTION.Description` as HTML in a block: `Description: |`, then one `
 
 ## Start here: the version stamp
 
-Every file of this pack starts with the same version line: pack 14.5.2, for 5e Item Importer 14.5.2 and 5e Activity Importer 14.5.2. If the user mentions other module versions, say once that the pack may not match them. Do not write the pack version into the YAML; `SCHEMA_VERSION: 7` is the only version an Item document carries.
+Every file of this pack starts with the same version line: pack 14.5.3, for 5e Item Importer 14.5.3 and 5e Activity Importer 14.5.3. If the user mentions other module versions, say once that the pack may not match them. Do not write the pack version into the YAML; `SCHEMA_VERSION: 7` is the only version an Item document carries.
 
 ## Start here: when the importer reports a problem
 

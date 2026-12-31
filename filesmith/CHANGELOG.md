@@ -4,6 +4,26 @@
 
 ## Unreleased
 
+Planned for 14.5.0.
+
+### Added
+
+- **Extended Folder Nesting** lets you organize Actors, Items, Journals, Scenes, Roll Tables, Playlists, Cards and Macros up to eight folders deep. Nesting starts on for each directory. GMs can turn it off separately and reload all clients to show the native layout.
+- A small diamond marks extended folders. Hover over it to see their depth, or hide the indicators in your own settings.
+- **Check folders** in FileSmith settings gives GMs a read-only report of missing parents, broken links and directories using the native layout.
+
+### Changed
+
+- Before exporting an extended branch to a compendium, FileSmith tells you how many displayed folders and documents the native export would leave out or which folders will appear as siblings.
+- Moving a branch, undoing a move and reviewing a deletion follow the displayed folders. FileSmith rechecks the affected entries before proceeding.
+- Copying several Roll Tables in the same folder takes fewer requests when nesting is active.
+
+### Fixed
+
+- Failed copies now check for other users' edits, moves and replacements before cleanup, including partial copies of D&D 5e bags. If a copy cannot be safely removed, FileSmith leaves it for review.
+- New compendium exports leave world nesting links behind even when nesting is off in that directory.
+- **Import All** can bring in folders from older packs containing FileSmith links without looking for their parents in the wrong world. The original pack is unchanged.
+
 ## [14.4.2] - 2026-12-06
 
 ### Changed

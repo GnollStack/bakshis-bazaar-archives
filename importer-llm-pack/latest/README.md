@@ -1,6 +1,6 @@
-# Importer LLM Pack 14.5.2
+# Importer LLM Pack 14.5.3
 
-Pack 14.5.2 (2026-12-23) for 5e Item Importer 14.5.2 and 5e Activity Importer 14.5.2, on dnd5e 6.0.6 and 6.1.2 with Foundry VTT 14.371. The MIDI-QOL layer matches MIDI-QOL 14.7.5 and DAE 14.6.14 on dnd5e 6.1.2.
+Pack 14.5.3 (2026-12-30) for 5e Item Importer 14.5.3 and 5e Activity Importer 14.5.3, on dnd5e 6.0.6 and 6.1.2 with Foundry VTT 14.371. The MIDI-QOL layer matches MIDI-QOL 14.7.5 and DAE 14.6.14 on dnd5e 6.1.2.
 
 The Importer LLM Pack teaches a chatbot to write Items for [5e Item Importer](https://github.com/GnollStack/5e-Item-Importer) and [5e Activity Importer](https://foundryvtt.com/packages/5e-activity-importer). Give the chatbot these files, describe an item or paste its rules text, and paste the YAML it returns into the import window in Foundry VTT.
 
@@ -8,10 +8,10 @@ It works with any chatbot that accepts files or long messages. The steps below c
 
 ## Download
 
-- Every file in one zip: [importer-llm-pack-14.5.2.zip](importer-llm-pack-14.5.2.zip)
+- Every file in one zip: [importer-llm-pack-14.5.3.zip](importer-llm-pack-14.5.3.zip)
 - Or download the files you need from this folder.
 
-Use the pack that matches your modules. This one is for 5e Item Importer 14.5.2 and 5e Activity Importer 14.5.2. Each version keeps its own folder, and `latest` always holds the newest one.
+Use the pack that matches your modules. This one is for 5e Item Importer 14.5.3 and 5e Activity Importer 14.5.3. Each version keeps its own folder, and `latest` always holds the newest one.
 
 ## Which files you need
 

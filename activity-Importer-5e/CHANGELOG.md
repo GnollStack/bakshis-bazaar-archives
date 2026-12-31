@@ -4,6 +4,11 @@
 
 ## Unreleased
 
+### Changed
+
+- The import window and guides link to the shared [Importer LLM Pack 14.5.3](https://github.com/GnollStack/bakshis-bazaar-archives/tree/main/importer-llm-pack/14.5.3). It explains how to avoid duplicate advancement IDs when writing feats.
+- When you import a full Item with 5e Item Importer 14.5.3, its animation generator now reads the damage types exported by Activity Importer. Standalone activity and effect imports work as before.
+
 ## [14.5.2] - 2026-12-23
 
 ### Changed

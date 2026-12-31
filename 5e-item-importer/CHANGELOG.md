@@ -4,6 +4,13 @@
 
 ## Unreleased
 
+### Fixed
+
+- A feat with two entries using the same Advancement ID could lose a benefit. The importer now identifies both entries and stops that feat. Leave the ID out to generate one.
+- The preview warns about unknown trait keys in grants and choices when the world has a list to check. Homebrew keys are preserved.
+- With **Generate available animations** enabled, reimporting a full Item now uses the damage types saved by Activity Importer. A supported cold cone, for example, gets the cone animation instead of a generic pulse.
+- The preview only shows an animation the importer would generate. Areas without a matching template leave the animation to Automated Animations.
+
 ## [14.5.2] - 2026-12-23
 
 ### Changed
