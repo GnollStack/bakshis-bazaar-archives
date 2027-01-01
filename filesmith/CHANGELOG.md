@@ -4,7 +4,7 @@
 
 ## Unreleased
 
-Planned for 14.5.0.
+## [14.5.0] - 2026-12-30
 
 ### Added
 

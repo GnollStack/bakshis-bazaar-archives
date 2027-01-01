@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+## [14.5.3] - 2026-12-30
+
 ### Changed
 
 - The import window and guides link to the shared [Importer LLM Pack 14.5.3](https://github.com/GnollStack/bakshis-bazaar-archives/tree/main/importer-llm-pack/14.5.3). It explains how to avoid duplicate advancement IDs when writing feats.

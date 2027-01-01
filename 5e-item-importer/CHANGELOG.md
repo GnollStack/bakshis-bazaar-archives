@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+## [14.5.3] - 2026-12-30
+
 ### Fixed
 
 - A feat with two entries using the same Advancement ID could lose a benefit. The importer now identifies both entries and stops that feat. Leave the ID out to generate one.
