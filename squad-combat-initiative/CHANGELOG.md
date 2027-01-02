@@ -4,6 +4,16 @@
 
 ## Unreleased
 
+## [14.5.1] - 2027-01-01
+
+### Changed
+
+- Adding tokens to combat now sets their Ungrouped status as part of creation. This avoids a separate update for each token, especially in large encounters and when adding reinforcements.
+
+### Removed
+
+- Squad Combat Initiative is no longer compatible with Carousel Combat Tracker due to performance issues in large encounters. The Carousel cards and settings have been removed. Disable Carousel in Manage Modules and reload all clients. Existing squads remain available in Foundry’s Combat Tracker.
+
 ## [14.5.0] - 2026-12-27
 
 ### Added
